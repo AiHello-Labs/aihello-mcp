@@ -21,7 +21,7 @@
     <img src="https://img.shields.io/badge/MCP_Registry-com.aihello%2Fmcp-072541" alt="Official MCP Registry">
   </a>
   <a href="https://glama.ai/mcp/connectors/com.aihello/mcp">
-    <img src="https://img.shields.io/badge/Glama-MCP_Connector-6D28D9" alt="Glama MCP Connector">
+    <img src="https://glama.ai/mcp/connectors/com.aihello/mcp/badges/score.svg" alt="AiHello MCP connector">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License">
