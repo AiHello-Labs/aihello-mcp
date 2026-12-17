@@ -3,8 +3,13 @@
   "name": "com.aihello/mcp",
   "title": "AiHello",
   "description": "Ecommerce & PPC analytics and preview-gated optimization for Amazon, Walmart & Shopify.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.aihello.com",
+  "repository": {
+    "url": "https://github.com/AiHello-Labs/aihello-mcp",
+    "source": "github",
+    "id": "1501100880"
+  },
   "icons": [
     {
       "src": "https://www.aihello.com/assets/img/fav/apple-touch-icon.png",
