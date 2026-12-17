@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aihello": {
+      "type": "streamable-http",
+      "url": "https://www.aihello.com/mcp"
+    }
+  }
+}

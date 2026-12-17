@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.aihello/mcp",
+  "title": "AiHello",
+  "description": "Ecommerce & PPC analytics and preview-gated optimization for Amazon, Walmart & Shopify.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.aihello.com",
+  "icons": [
+    {
+      "src": "https://www.aihello.com/assets/img/fav/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ],
+      "theme": "light"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.aihello.com/mcp"
+    }
+  ]
+}

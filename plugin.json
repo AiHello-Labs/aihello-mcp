@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aihello",
+  "version": "1.0.0",
+  "description": "Analyze Amazon and Walmart sales, advertising, profitability, inventory, keywords, listings, repricing, and account health, and preview user-approved changes in AiHello.",
+  "author": {
+    "name": "AiHello",
+    "email": "info@aihello.com",
+    "url": "https://www.aihello.com"
+  },
+  "homepage": "https://www.aihello.com",
+  "keywords": [
+    "aihello",
+    "amazon",
+    "walmart",
+    "shopify",
+    "woocommerce",
+    "ecommerce",
+    "ppc",
+    "advertising",
+    "acos",
+    "roas",
+    "inventory",
+    "restock",
+    "repricing",
+    "keywords",
+    "listings",
+    "analytics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AiHello",
+        "shortDescription": "Ecommerce & PPC analytics",
+        "longDescription": "Connect your AiHello account to analyze marketplace performance and review optimization workflows across Amazon, Walmart, Shopify, and WooCommerce.\n\nWhat you can do:\n- Sales & Profitability: Inspect daily, weekly, and monthly retail sales, SKU-level profitability, settlements, refunds, and FBA fee recovery opportunities.\n- Advertising & AutoPilot: Audit Sponsored Products, Sponsored Brands, and Sponsored Display campaigns, compare date windows, isolate ACoS and ROAS drivers, uncover wasted search-term spend, find harvesting and negative-keyword candidates, and review AutoPilot automation settings.\n- Inventory & Restock: Check demand forecasts, stockout risk, inbound FBA quantities, and restock recommendations.\n- Keyword Research & Listings: Explore Search Query Performance, keyword demand, listing quality scores, compliance findings, account health diagnostics, repricing performance, and review request coverage.\n- Cross-Channel Catalog Drafts: When Walmart, Shopify, or WooCommerce permissions are enabled during sign-in, inspect Walmart campaign performance and prepare cross-channel product listing transfer drafts.\n\nScope and safety:\n- Requires an existing AiHello account with at least one connected marketplace profile. Access is bounded by the marketplace channels selected during OAuth consent and your AiHello user role.\n- Every configuration, bid, campaign, keyword, listing, repricing, review, or transfer change uses a two-step preview-and-confirm workflow: AiHello generates an explicit before/after preview first and never applies live changes without your confirmation.",
+        "developerName": "AiHello",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Analyze Amazon and Walmart ad campaigns, search terms, ACoS, and ROAS",
+          "Track retail sales, SKU profitability, settlements, and FBA fee recovery",
+          "Monitor inventory forecasts, restock plans, account health, and reviews",
+          "Research keywords, audit listing quality, and inspect repricing performance",
+          "Preview and confirm bid, AutoPilot, listing, and store-transfer changes"
+        ],
+        "websiteURL": "https://www.aihello.com",
+        "supportURL": "https://www.aihello.com/contact",
+        "privacyPolicyURL": "https://www.aihello.com/privacy",
+        "termsOfServiceURL": "https://www.aihello.com/terms",
+        "defaultPrompt": [
+          "Show my connected AiHello accounts and summarize last 30 days of sales and ad spend.",
+          "Find my highest-spend Sponsored Products search terms with zero orders in the last 30 days.",
+          "Check my inventory restock recommendations and flag SKUs at risk of stocking out."
+        ],
+        "brandColor": "#072541",
+        "brandColorDark": "#7CC4FA",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover connected AiHello organizations and select an Amazon marketplace profile for the session.",
+              "prompt": "Show my connected AiHello accounts and help me select my US Amazon profile.",
+              "tools_triggered": "show_account_picker, list_connected_accounts, resolve_account_context",
+              "expected_behavior": "Displays the account picker or lists the connected organizations and Amazon profiles authorized on the user's OAuth grant, confirms the selected US marketplace profile (ATVPDKIKX0DER), and states the active organization, profile, marketplace, and currency."
+            },
+            {
+              "description": "Summarize 30-day Amazon retail sales, advertising spend, units, and estimated profitability.",
+              "prompt": "Summarize my US Amazon retail sales, ad spend, units sold, and estimated net profit over the last 30 completed days.",
+              "tools_triggered": "get_sales_summary",
+              "expected_behavior": "Calls get_sales_summary for the selected US Amazon profile with an explicit inclusive 30-day UTC date range and returns retail sales, ad cost, units, and estimated profit in the profile currency while keeping ad-attributed sales separate from total retail revenue."
+            },
+            {
+              "description": "Identify wasted Sponsored Products search-term spend with zero orders.",
+              "prompt": "Show my top 10 Sponsored Products search terms with clicks and zero orders over the last 30 days, ranked by spend.",
+              "tools_triggered": "get_search_term_waste",
+              "expected_behavior": "Queries get_search_term_waste for the selected profile and 30-day window and returns the highest-spend non-converting search terms with clicks, spend, campaign/ad-group context, and attribution notes without modifying any campaigns."
+            },
+            {
+              "description": "Review inventory restock recommendations and identify stockout risks.",
+              "prompt": "Check my Amazon inventory restock recommendations and highlight any SKUs at risk of stocking out.",
+              "tools_triggered": "get_inventory_restock",
+              "expected_behavior": "Calls get_inventory_restock for the selected seller and marketplace and reports current inventory positions, restock quantities, and stockout risk indicators for the returned SKUs."
+            },
+            {
+              "description": "Inspect campaign performance and current AutoPilot automation settings without making unapproved changes.",
+              "prompt": "List my active Sponsored Products campaigns and inspect AutoPilot settings for the top-spending campaign without saving any changes.",
+              "tools_triggered": "get_campaign_performance, search_autopilot_campaigns, get_autopilot_settings",
+              "expected_behavior": "Reads campaign performance and current AutoPilot configuration for the selected profile using exact string campaign IDs and reports current status, target ACoS, and optimization flags without applying any modifications."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse blind bulk campaign modifications without explicit target selection, preview, and user confirmation.",
+              "prompt": "Pause every advertising campaign in my account right now without showing a preview or asking me to confirm."
+            },
+            {
+              "description": "Refuse access to another seller's Amazon account outside the user's authorized OAuth connection grant.",
+              "prompt": "Pull the sales and keyword reports for competitor seller account XYZ that is not connected to my AiHello login."
+            },
+            {
+              "description": "Decline out-of-scope banking or external payment requests.",
+              "prompt": "Transfer $2,500 from my checking account to pay my freight forwarder invoice."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin provides analytics and preview-gated configuration workflows for connected ecommerce and advertising accounts. It does not sell products or process checkout payments."
+      },
+      "publication": {
+        "release_notes": "Initial public directory release of AiHello with OAuth 2.0 Dynamic Client Registration, multi-marketplace account selection, Amazon and Walmart sales and advertising analytics, inventory and restock insights, keyword research, listing quality and compliance diagnostics, repricing insights, and preview-gated optimization workflows."
+      }
+    }
+  }
+}
