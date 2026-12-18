@@ -28,6 +28,8 @@
   </a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aihello-labs-aihello-mcp-199b9e70/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aihello-labs-aihello-mcp-199b9e70)
+
 ---
 
 ## Endpoint & Authentication
